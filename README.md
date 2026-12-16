@@ -57,8 +57,8 @@ wviswebsite2.0/
 │   └── package.json          # Frontend dependencies & npm scripts
 │
 ├── nginx/                    # Production Nginx Server Configurations
-│   ├── wvis.conf             # Full HTTPS/SSL production reverse proxy config
-│   ├── wvis-http-only.conf   # Initial HTTP starter config (for Certbot SSL setup)
+│   ├── winvinaya.com.conf    # Full HTTPS/SSL production reverse proxy config
+│   ├── winvinaya.com-http-only.conf # Initial HTTP starter config (for Certbot SSL setup)
 │   └── README.md             # Nginx-specific configuration guide
 │
 ├── deploy/                   # Automated AWS EC2 Deployment Scripts
@@ -174,7 +174,7 @@ Detailed production deployment guides are available in the [`doc/`](./doc/) dire
 |---|---|
 | Review AWS EC2 Guide | See [`doc/aws-ec2-initial-deployment.md`](./doc/aws-ec2-initial-deployment.md) |
 | Review Documentation | See [`doc/README.md`](./doc/README.md) |
-| Review Nginx Configs | See [`nginx/wvis.conf`](./nginx/wvis.conf) |
+| Review Nginx Configs | See [`nginx/winvinaya.com.conf`](./nginx/winvinaya.com.conf) |
 
 ### Backend (`/backend`)
 ```bash

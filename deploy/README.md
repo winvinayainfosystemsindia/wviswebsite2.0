@@ -12,7 +12,7 @@ This directory contains modular, production-ready shell scripts for deploying, c
 | **[`deploy-backend.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/deploy-backend.sh)** | Installs backend dependencies, runs Prisma client generation & DB push, builds TypeScript to `dist/`, and reloads PM2 with zero downtime. |
 | **[`deploy-frontend.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/deploy-frontend.sh)** | Installs frontend dependencies, compiles Vite + React 19 assets to `dist/`, applies correct file permissions, and reloads Nginx. |
 | **[`health-check.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/health-check.sh)** | Performs comprehensive diagnostic checks on Backend API (`/api/health`), PM2 process (`wvis-backend`), PostgreSQL, Nginx, and disk/memory health. |
-| **[`setup-nginx.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/setup-nginx.sh)** | Installs and configures Nginx virtual host files from `nginx/wvis.conf` to `/etc/nginx/sites-available/` and reloads Nginx. |
+| **[`setup-nginx.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/setup-nginx.sh)** | Installs and configures Nginx virtual host files from `nginx/winvinaya.com.conf` to `/etc/nginx/sites-available/winvinaya.com` and reloads Nginx. |
 | **[`setup-ec2.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/setup-ec2.sh)** | Automated provisioning script for fresh AWS EC2 instances (Node.js 22 LTS, PM2, PostgreSQL, Nginx, UFW Firewall, Swap memory). |
 | **[`common.sh`](file:///c:/External-projects/WinVinaya/wviswebsite2.0/deploy/common.sh)** | Shared logging utilities, color formatting, prerequisite checks, and path constants. |
 

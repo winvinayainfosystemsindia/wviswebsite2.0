@@ -15,7 +15,7 @@ log_step "Setting up Nginx Web Server Configuration for WinVinaya Infosystems"
 
 SITES_AVAILABLE="/etc/nginx/sites-available"
 SITES_ENABLED="/etc/nginx/sites-enabled"
-CONF_SOURCE="${NGINX_DIR}/wvis.conf"
+CONF_SOURCE="${NGINX_DIR}/winvinaya.com.conf"
 CONF_TARGET="${SITES_AVAILABLE}/${NGINX_SITE_NAME}"
 
 if [[ ! -f "$CONF_SOURCE" ]]; then

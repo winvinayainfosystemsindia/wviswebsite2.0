@@ -31,17 +31,23 @@ echo -e "${BLUE}Configuring domain: ${YELLOW}${DOMAIN_1} ${DOMAIN_2}${NC}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+SITE_CONF="/etc/nginx/sites-available/${DOMAIN_1}"
+SITE_LINK="/etc/nginx/sites-enabled/${DOMAIN_1}"
+
+mkdir -p /var/www/certbot
 
 # 1. Copy initial HTTP starter configuration
 echo -e "\n${BLUE}📝 Step 1/4: Installing starter Nginx configuration...${NC}"
-cp "${PROJECT_ROOT}/nginx/wvis-http-only.conf" /etc/nginx/sites-available/wvis.conf
+cp "${PROJECT_ROOT}/nginx/winvinaya.com-http-only.conf" "${SITE_CONF}"
 
-# Update server_name in configuration
-sed -i "s/server_name winvinaya.com www.winvinaya.com;/server_name ${DOMAIN_1} ${DOMAIN_2};/g" /etc/nginx/sites-available/wvis.conf
+# Update domain names if custom domains were supplied
+if [[ "${DOMAIN_1}" != "winvinaya.com" || "${DOMAIN_2}" != "www.winvinaya.com" ]]; then
+    sed -i "s/www\.winvinaya\.com/__DOMAIN_2_PLACEHOLDER__/g; s/winvinaya\.com/${DOMAIN_1}/g; s/__DOMAIN_2_PLACEHOLDER__/${DOMAIN_2}/g" "${SITE_CONF}"
+fi
 
 # 2. Symlink and enable site
 echo -e "\n${BLUE}🔗 Step 2/4: Enabling site and testing Nginx...${NC}"
-ln -sf /etc/nginx/sites-available/wvis.conf /etc/nginx/sites-enabled/
+ln -sf "${SITE_CONF}" "${SITE_LINK}"
 rm -f /etc/nginx/sites-enabled/default
 
 nginx -t
@@ -57,8 +63,10 @@ certbot --nginx -d "${DOMAIN_1}" -d "${DOMAIN_2}" --non-interactive --agree-tos 
 
 # 4. Switch to full hardened production configuration
 echo -e "\n${BLUE}🛡️ Step 4/4: Activating hardened production SSL configuration...${NC}"
-cp "${PROJECT_ROOT}/nginx/wvis.conf" /etc/nginx/sites-available/wvis.conf
-sed -i "s/server_name winvinaya.com www.winvinaya.com;/server_name ${DOMAIN_1} ${DOMAIN_2};/g" /etc/nginx/sites-available/wvis.conf
+cp "${PROJECT_ROOT}/nginx/winvinaya.com.conf" "${SITE_CONF}"
+if [[ "${DOMAIN_1}" != "winvinaya.com" || "${DOMAIN_2}" != "www.winvinaya.com" ]]; then
+    sed -i "s/www\.winvinaya\.com/__DOMAIN_2_PLACEHOLDER__/g; s/winvinaya\.com/${DOMAIN_1}/g; s/__DOMAIN_2_PLACEHOLDER__/${DOMAIN_2}/g" "${SITE_CONF}"
+fi
 
 nginx -t
 systemctl reload nginx

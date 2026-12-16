@@ -8,8 +8,8 @@ This directory contains the production-grade **Nginx configuration files** for d
 
 | File | Purpose |
 |---|---|
-| [`wvis.conf`](./wvis.conf) | **Full Production Configuration** (HTTP + HTTPS SSL, HTTP/2, Gzip, Security Headers, SPA Fallback, `/api/` Proxy, `/uploads/` Direct Serving) |
-| [`wvis-http-only.conf`](./wvis-http-only.conf) | **Starter Configuration** (Port 80 HTTP only — use during initial setup before obtaining SSL via Certbot) |
+| [`winvinaya.com.conf`](./winvinaya.com.conf) | **Full Production Configuration** (HTTP + HTTPS SSL, HTTP/2, canonical `www.winvinaya.com` -> `https://winvinaya.com` redirect, Gzip, Security Headers, SPA Fallback, `/api/` Proxy, `/uploads/` Direct Serving) |
+| [`winvinaya.com-http-only.conf`](./winvinaya.com-http-only.conf) | **Starter Configuration** (Port 80 HTTP only — use during initial setup before obtaining SSL via Certbot) |
 
 ---
 
@@ -126,19 +126,19 @@ This generates the optimized production build at `/var/www/wvis/frontend/dist`.
 
 1. Copy the starter HTTP configuration:
    ```bash
-   sudo cp /var/www/wvis/nginx/wvis-http-only.conf /etc/nginx/sites-available/wvis.conf
+   sudo cp /var/www/wvis/nginx/winvinaya.com-http-only.conf /etc/nginx/sites-available/winvinaya.com
    ```
 
 2. Edit server domain name:
    ```bash
-   sudo nano /etc/nginx/sites-available/wvis.conf
+   sudo nano /etc/nginx/sites-available/winvinaya.com
    # Check server_name is set to:
    # server_name winvinaya.com www.winvinaya.com;
    ```
 
 3. Enable the site and test configuration:
    ```bash
-   sudo ln -sf /etc/nginx/sites-available/wvis.conf /etc/nginx/sites-enabled/
+   sudo ln -sf /etc/nginx/sites-available/winvinaya.com /etc/nginx/sites-enabled/
    # Remove default Nginx site if present
    sudo rm -f /etc/nginx/sites-enabled/default
 
@@ -158,16 +158,16 @@ This generates the optimized production build at `/var/www/wvis/frontend/dist`.
 
 ---
 
-#### Option B: Manual Full SSL Setup (`wvis.conf`)
+#### Option B: Manual Full SSL Setup (`winvinaya.com.conf`)
 
 If you already have your SSL certificate keys (e.g. from Cloudflare or custom CA):
 1. Copy the full configuration:
    ```bash
-   sudo cp /var/www/wvis/nginx/wvis.conf /etc/nginx/sites-available/wvis.conf
+   sudo cp /var/www/wvis/nginx/winvinaya.com.conf /etc/nginx/sites-available/winvinaya.com
    ```
 
-2. Open `/etc/nginx/sites-available/wvis.conf` and verify:
-   - `server_name winvinaya.com www.winvinaya.com;`
+2. Open `/etc/nginx/sites-available/winvinaya.com` and verify:
+   - `server_name winvinaya.com;` (with `www.winvinaya.com` redirecting to `https://winvinaya.com`)
    - `ssl_certificate /etc/letsencrypt/live/winvinaya.com/fullchain.pem;`
    - `ssl_certificate_key /etc/letsencrypt/live/winvinaya.com/privkey.pem;`
    - `root /var/www/wvis/frontend/dist;`
@@ -175,7 +175,7 @@ If you already have your SSL certificate keys (e.g. from Cloudflare or custom CA
 
 3. Enable & Restart:
    ```bash
-   sudo ln -sf /etc/nginx/sites-available/wvis.conf /etc/nginx/sites-enabled/
+   sudo ln -sf /etc/nginx/sites-available/winvinaya.com /etc/nginx/sites-enabled/
    sudo nginx -t
    sudo systemctl restart nginx
    ```
@@ -189,8 +189,8 @@ If you already have your SSL certificate keys (e.g. from Cloudflare or custom CA
 | **Test Nginx Syntax** | `sudo nginx -t` |
 | **Reload Nginx (Zero Downtime)** | `sudo systemctl reload nginx` |
 | **Restart Nginx** | `sudo systemctl restart nginx` |
-| **View Nginx Access Logs** | `sudo tail -f /var/log/nginx/wvis_access.log` |
-| **View Nginx Error Logs** | `sudo tail -f /var/log/nginx/wvis_error.log` |
+| **View Nginx Access Logs** | `sudo tail -f /var/log/nginx/winvinaya.com_access.log` |
+| **View Nginx Error Logs** | `sudo tail -f /var/log/nginx/winvinaya.com_error.log` |
 | **Check Backend Status** | `pm2 status` |
 | **Check Backend Logs** | `pm2 logs wvis-backend` |
 | **Restart Backend** | `pm2 restart wvis-backend` |
